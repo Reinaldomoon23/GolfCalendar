@@ -2769,3 +2769,8 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
     asignación club/recorrido, sugerencias de equivalencia y conexión cifrada.
   - ESLint aislado del panel y build Vite correctos. Publicación Vercel y
     Hostinger pendiente de ejecutar desde la carpeta oficial.
+  - Hostinger /GolfTeam/ publicado desde la carpeta oficial; la ruta y el bundle
+    CalendarView-Vo5Yb2U4.js responden HTTP 200 y contienen las nuevas pestañas.
+  - `npm run deploy:all` compiló correctamente pero la CLI Vercel local no tiene
+    sesión/token. La publicación Vercel queda pendiente de autorizar el equipo
+    reinaldomoons-projects con el enlace de un solo uso emitido por Vercel.
