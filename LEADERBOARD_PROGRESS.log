@@ -2759,3 +2759,13 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
     de avisos existentes.
   - Próximo: commit/push del componente y publicar desde la carpeta oficial;
     revisar visualmente el panel en producción.
+
+[ORGANIZACIÓN RFEGSTATS POR PESTAÑAS — 15-11-2026]
+  - Implementada la opción 2 en el panel compartido de estadísticas RFEG.
+  - Código de ronda y avance visibles en todo momento; secciones «Ronda»,
+    «Estadísticas» y «Conexión» agrupan destino/condiciones, detalle por hoyo,
+    credenciales y transferencia confirmada por el usuario.
+  - Conserva las estadísticas compartidas con la tarjeta, exportación CSV,
+    asignación club/recorrido, sugerencias de equivalencia y conexión cifrada.
+  - ESLint aislado del panel y build Vite correctos. Publicación Vercel y
+    Hostinger pendiente de ejecutar desde la carpeta oficial.
