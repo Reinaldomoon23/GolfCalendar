@@ -2774,3 +2774,8 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
   - `npm run deploy:all` compiló correctamente pero la CLI Vercel local no tiene
     sesión/token. La publicación Vercel queda pendiente de autorizar el equipo
     reinaldomoons-projects con el enlace de un solo uso emitido por Vercel.
+  - Confirmación final: Vercel publicó automáticamente los commits del cambio
+    y del registro en la rama conectada; ambos checks «Vercel» en GitHub están
+    en `success` (c4b5ca7 y 92a2a69). No fue necesario recuperar la sesión CLI.
+  - Verificado Hostinger: /GolfTeam/ y el bundle actualizado responden HTTP 200.
+  - Próximo: recoger comentarios visuales del usuario sobre las pestañas.
