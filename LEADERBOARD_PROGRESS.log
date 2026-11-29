@@ -2816,3 +2816,8 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
   - git diff --check y npm run build correctos; warning existente de tamaño de
     chunk Firebase superior a 500 kB.
   - Próximo: publicar y confirmar el caso en el flujo de ronda 2, hoyo 3.
+  - Commit ab7ac81 subido a origin/codex/mygolflife-baseline.
+  - Hostinger /GolfTeam/ actualizado; la web y CalendarView responden HTTP 200,
+    y el hash del bundle servido coincide con dist.
+  - `npm run deploy:all` compiló, pero Vercel CLI no tiene credenciales; por eso
+    se ejecutó el despliegue FTP de Hostinger por separado. Vercel CLI pendiente.
