@@ -2805,3 +2805,14 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
   - Hostinger /GolfTeam/ desplegado; bundle de producción verificado (HTTP 200),
     sin «Emporda Golf Resort» y con Forest y Dunes presentes.
   - Vercel sigue pendiente de autorización del equipo; Hostinger está actualizado.
+
+[CORREGIR PARPADEO DEL GIR EN TARJETA MOVIL — 29-11-2026]
+  - El informe del usuario corresponde al hoyo 3 de la ronda 2 (segundo día).
+  - La pantalla volvía a inicializar formData cuando llegaba cada snapshot de
+    resultados de Firestore, incluso con la edición abierta; eso podía pisar
+    cambios recientes del GIR al cambiar a putts.
+  - CalendarView ahora conserva el estado local durante la edición y solo reinicia
+    la edición al cambiar el ID del torneo.
+  - git diff --check y npm run build correctos; warning existente de tamaño de
+    chunk Firebase superior a 500 kB.
+  - Próximo: publicar y confirmar el caso en el flujo de ronda 2, hoyo 3.

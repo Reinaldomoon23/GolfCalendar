@@ -488,13 +488,13 @@ export default function CalendarView({
     // Reset editing state when selection changes
     useEffect(() => {
         setIsEditingResults(false);
-    }, [selectedTournament]);
+    }, [selectedTournament?.id]);
 
     // Initialize form when editing starts or when tournament is selected (auto-edit)
     // Initialize form when editing starts or when tournament is selected (auto-edit)
     useEffect(() => {
         let cancelled = false;
-        if (selectedTournament) {
+        if (selectedTournament && !isEditingResults) {
             const t = selectedTournament;
             const existing = results[t.id] || {};
             const roundDates = getRoundDates(t.dates);
@@ -588,7 +588,7 @@ export default function CalendarView({
             }
         }
         return () => { cancelled = true; };
-    }, [id, results, selectedTournament, user]);
+    }, [id, results, selectedTournament, user, isEditingResults]);
 
     // New Tournament Form State
     const [newTournament, setNewTournament] = useState({
