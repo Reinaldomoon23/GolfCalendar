@@ -2789,3 +2789,8 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
   - Datos JSON válidos; build Vite correcto. ESLint de CalendarView conserva un
     error preexistente (Date.now en render, línea 679) y tres avisos de efectos.
   - Próximo: publicar y verificar los dos destinos de producción.
+  - Hostinger /GolfTeam/ actualizado tras el commit 2b92a2d; la ruta responde
+    HTTP 200 y carga el bundle recién compilado.
+  - La conexión Vercel devuelve 403 por falta de autorización al equipo
+    reinaldomoons-projects. Enlace de autorización de un solo uso generado;
+    estado de Vercel pendiente de aprobación y verificación.
