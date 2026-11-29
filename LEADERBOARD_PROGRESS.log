@@ -2794,3 +2794,10 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
   - La conexión Vercel devuelve 403 por falta de autorización al equipo
     reinaldomoons-projects. Enlace de autorización de un solo uso generado;
     estado de Vercel pendiente de aprobación y verificación.
+
+[ELIMINAR CAMPO GENERICO EMPORDA — 29-11-2026]
+  - Eliminada la entrada heredada «Emporda Golf Resort» del catálogo de campos;
+    se mantienen Forest y Dunes como recorridos independientes.
+  - Catálogo validado y build Vite correcto.
+  - Próximo: commit/push y publicar Hostinger /GolfTeam/; Vercel requiere la
+    autorización del equipo indicada en la sesión anterior.
