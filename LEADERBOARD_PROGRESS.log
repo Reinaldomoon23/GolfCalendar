@@ -2801,3 +2801,7 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
   - Catálogo validado y build Vite correcto.
   - Próximo: commit/push y publicar Hostinger /GolfTeam/; Vercel requiere la
     autorización del equipo indicada en la sesión anterior.
+  - Commit 35ba247 subido a origin/codex/mygolflife-baseline.
+  - Hostinger /GolfTeam/ desplegado; bundle de producción verificado (HTTP 200),
+    sin «Emporda Golf Resort» y con Forest y Dunes presentes.
+  - Vercel sigue pendiente de autorización del equipo; Hostinger está actualizado.
