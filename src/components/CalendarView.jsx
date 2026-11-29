@@ -501,16 +501,17 @@ export default function CalendarView({
 
             console.log("DEBUG: CalendarView init", { tId: t.id, existing, resultsKeys: Object.keys(results) });
 
-            // Lookup course pars (Loose matching)
-            const courseData = findCourseData(t.course);
-            const scorecard = resolveCourseScorecard(t, courseData);
-            const defaultPars = scorecard?.pars || (Array.isArray(t.pars) ? t.pars : Array(18).fill(''));
-            const defaultHandicaps = scorecard?.handicap || Array(18).fill('');
-
             // Helper to get initial scorecard for a round
             const getInitialScorecard = (rIdx) => {
                 // Robust access: Check index as number or string (JSON keys)
                 const savedCard = (existing.scorecards && (existing.scorecards[rIdx] || existing.scorecards[String(rIdx)]));
+                const roundCourseName = savedCard?.course || t.roundCourses?.[rIdx] || t.course || '';
+                const courseData = findCourseData(roundCourseName);
+                const scorecard = roundCourseName === t.course
+                    ? resolveCourseScorecard(t, courseData)
+                    : resolveCourseScorecard({ course: roundCourseName, dates: t.dates }, courseData);
+                const defaultPars = scorecard?.pars || (roundCourseName === t.course && Array.isArray(t.pars) ? t.pars : Array(18).fill(''));
+                const defaultHandicaps = scorecard?.handicap || Array(18).fill('');
 
                 if (savedCard) {
                     console.log(`Resources for R${rIdx} found:`, savedCard);
@@ -529,6 +530,7 @@ export default function CalendarView({
 
                     return {
                         ...card,
+                        course: roundCourseName,
                         pars: mergedPars,
                         handicaps: normalizeHoleArray(card.handicaps?.some?.((value) => value !== '') ? card.handicaps : defaultHandicaps),
                         strokes: normalizeHoleArray(card.strokes),
@@ -542,6 +544,7 @@ export default function CalendarView({
                 // New card
                 console.log(`No saved card for R${rIdx}, creating new.`);
                 return {
+                    course: roundCourseName,
                     pars: defaultPars.map(p => p || ''),
                     handicaps: normalizeHoleArray(defaultHandicaps),
                     strokes: Array(18).fill(''),
@@ -749,6 +752,33 @@ export default function CalendarView({
         setFormData(prev => ({ ...prev, [field]: updated }));
     };
 
+    const handleRoundCourseChange = (roundIdx, courseName) => {
+        if (!selectedTournament) return;
+        setIsEditingResults(true);
+        const roundDate = getRoundDates(editingDetails.dates || selectedTournament.dates)[roundIdx];
+        const formattedDate = roundDate
+            ? `${String(roundDate.getDate()).padStart(2, '0')}/${String(roundDate.getMonth() + 1).padStart(2, '0')}/${roundDate.getFullYear()}`
+            : selectedTournament.dates;
+        const courseData = findCourseData(courseName);
+        const scorecard = resolveCourseScorecard({ course: courseName, dates: formattedDate }, courseData);
+        const hasCoursePars = Array.isArray(scorecard?.pars) && scorecard.pars.length === 18;
+        const pars = hasCoursePars ? scorecard.pars.map(value => value || '') : Array(18).fill('');
+        const handicaps = Array.isArray(scorecard?.handicap) && scorecard.handicap.length === 18
+            ? normalizeHoleArray(scorecard.handicap)
+            : Array(18).fill('');
+
+        setFormData(prev => {
+            const currentCard = prev.scorecards?.[roundIdx] || {};
+            return {
+                ...prev,
+                scorecards: {
+                    ...prev.scorecards,
+                    [roundIdx]: { ...currentCard, course: courseName, pars, handicaps },
+                },
+            };
+        });
+    };
+
     // Scorecard Logic
     const [expandedRound, setExpandedRound] = useState(0); // idx of round currently expanded (default 0)
     const [sharingRound, setSharingRound] = useState(null); // idx of round being shared (for hidden capture)
@@ -828,12 +858,20 @@ export default function CalendarView({
             newRounds[roundIdx] = ''; // Reset total strokes
 
             // Re-derive defaults to reset nicely
-            const courseData = findCourseData(selectedTournament.course);
-            const scorecard = resolveCourseScorecard(selectedTournament, courseData);
+            const roundCourseName = currentScorecards[roundIdx]?.course || selectedTournament.roundCourses?.[roundIdx] || selectedTournament.course;
+            const roundDate = getRoundDates(editingDetails.dates || selectedTournament.dates)[roundIdx];
+            const formattedRoundDate = roundDate
+                ? `${String(roundDate.getDate()).padStart(2, '0')}/${String(roundDate.getMonth() + 1).padStart(2, '0')}/${roundDate.getFullYear()}`
+                : selectedTournament.dates;
+            const courseData = findCourseData(roundCourseName);
+            const scorecard = roundCourseName === selectedTournament.course
+                ? resolveCourseScorecard(selectedTournament, courseData)
+                : resolveCourseScorecard({ course: roundCourseName, dates: formattedRoundDate }, courseData);
             const defaultPars = scorecard?.pars || Array(18).fill('');
             const defaultHandicaps = scorecard?.handicap || Array(18).fill('');
 
             const newCardInfo = {
+                course: roundCourseName,
                 pars: defaultPars.map(p => p || ''),
                 handicaps: normalizeHoleArray(defaultHandicaps),
                 strokes: Array(18).fill(''),
@@ -2321,6 +2359,18 @@ export default function CalendarView({
                                             </div>
                                         </div>
 
+                                        <label style={{ display: 'grid', gap: '4px', maxWidth: '360px', marginBottom: '10px', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
+                                            Recorrido de esta ronda
+                                            <select
+                                                value={formData.scorecards[idx]?.course || editingDetails.course || t.course || ''}
+                                                onChange={(e) => handleRoundCourseChange(idx, e.target.value)}
+                                                style={{ padding: '8px', border: '1px solid #ccc', borderRadius: '6px', background: 'white', color: 'var(--color-text)' }}
+                                            >
+                                                <option value="">Selecciona un recorrido</option>
+                                                {allCourses.map(course => <option key={course} value={course}>{course}</option>)}
+                                            </select>
+                                        </label>
+
                                         {/* Toggle Detailed Scorecard */}
                                         <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
                                             <button
@@ -2751,7 +2801,7 @@ export default function CalendarView({
                                             card={formData.scorecards[idx]}
                                             roundNumber={idx + 1}
                                             tournamentName={editingDetails.name || t.name}
-                                            courseName={editingDetails.course || t.course}
+                                            courseName={formData.scorecards[idx]?.course || editingDetails.course || t.course}
                                             roundDate={getRoundDates(editingDetails.dates || t.dates)[idx]}
                                             notify={notify}
                                             onUpdate={(holeIdx, field, value) => handleHoleChange(idx, holeIdx, field, value)}
@@ -3435,7 +3485,7 @@ export default function CalendarView({
                     par={(formData.scorecards?.[mobileMode.cardIdx]?.pars || [])[mobileMode.holeIdx] || 72 / 18} // Fallback to Par 4 average if missing
                     allScorecards={formData.scorecards || {}}
                     targetScore={editingDetails.target_score !== undefined ? editingDetails.target_score : (selectedTournament?.target_score ?? null)}
-                    courseName={selectedTournament?.course || 'Campo de Golf'}
+                    courseName={formData.scorecards?.[mobileMode.cardIdx]?.course || selectedTournament?.course || 'Campo de Golf'}
                     tournamentName={editingDetails.name || selectedTournament?.name || ''}
                     roundDate={getRoundDates(editingDetails.dates || selectedTournament?.dates)[mobileMode.cardIdx]}
                     roundNumber={mobileMode.cardIdx + 1}

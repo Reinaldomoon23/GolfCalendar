@@ -2779,3 +2779,13 @@ SESIÓN: 2026-11-09 | Integración RFEGStats y cierre del roadmap Leaderboard
     en `success` (c4b5ca7 y 92a2a69). No fue necesario recuperar la sesión CLI.
   - Verificado Hostinger: /GolfTeam/ y el bundle actualizado responden HTTP 200.
   - Próximo: recoger comentarios visuales del usuario sobre las pestañas.
+
+[EMPORDA FOREST Y DUNES POR RONDA — 29-11-2026]
+  - Separados Forest (par 72) y Dunes (par 71) en el catálogo de recorridos y
+    en el catálogo de tarjetas de campo, con sus pares y hándicaps de 18 hoyos.
+  - Cada ronda del torneo permite elegir su recorrido; la tarjeta carga par y
+    hándicap correspondientes, conserva el recorrido al guardar/reiniciar y el
+    panel RFEG recibe el campo específico de esa jornada.
+  - Datos JSON válidos; build Vite correcto. ESLint de CalendarView conserva un
+    error preexistente (Date.now en render, línea 679) y tres avisos de efectos.
+  - Próximo: publicar y verificar los dos destinos de producción.
